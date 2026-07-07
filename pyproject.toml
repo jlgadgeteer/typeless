@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "typeless"
+version = "0.1.0"
+description = "Push-to-talk voice dictation for Windows and macOS: press a hotkey, speak, and accurate text appears wherever your cursor is."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["dictation", "speech-to-text", "whisper", "voice-typing", "wispr-flow"]
+dependencies = [
+    "sounddevice>=0.4.6",
+    "pynput>=1.7.6",
+    "pyperclip>=1.8.2",
+    "pystray>=0.19.5",
+    "Pillow>=10.0.0",
+    "requests>=2.31.0",
+    "platformdirs>=3.0.0",
+]
+
+[project.optional-dependencies]
+local = ["faster-whisper>=1.0.0"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+typeless = "typeless.cli:main"
+
+[project.gui-scripts]
+typeless-gui = "typeless.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/typeless"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
